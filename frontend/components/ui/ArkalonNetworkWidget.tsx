@@ -52,7 +52,7 @@ export interface NetworkAlert {
 // Set type to 'new' (green) or 'updated' (golden/amber). Set to null when there are no active alerts.
 // Bump 'id' whenever a game launches or receives a major update to show the badge to all players.
 export const LATEST_NETWORK_ALERT = {
-  id: 'arkalon-daily-v1',
+  id: 'arkalon-labs-v1',
   type: 'new' as 'new' | 'updated' | null
 }
 
