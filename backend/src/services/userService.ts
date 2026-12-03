@@ -60,14 +60,6 @@ export const getOrCreateUser = async (
       ]
     )
 
-    logger.info('New user provisioned from Arkalon Network', {
-      userId,
-      shortId,
-      signupTown,
-      signupCountry,
-      utmSource
-    })
-
     return {
       points: BigInt(STARTING_POINTS),
       nickname,
