@@ -28,7 +28,10 @@ router.post('/provision', async (req: Request, res: Response) => {
           'Content-Type': 'application/json',
           'x-internal-secret': INTERNAL_SERVICE_SECRET
         },
-        body: JSON.stringify({ coreId: coreId || undefined })
+        body: JSON.stringify({
+          coreId: coreId || undefined,
+          sourceApp: 'rps'
+        })
       }
     )
 
