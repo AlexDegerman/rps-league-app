@@ -47,3 +47,4 @@ jobs:
           npm run build
         env:
           NEXT_PUBLIC_API_URL: "http://localhost:5000"
+          NODE_AUTH_TOKEN: ${{ secrets.PACKAGES_READ_TOKEN }}
