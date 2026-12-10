@@ -28,7 +28,6 @@ interface UsersRow {
 }
 
 interface PredictionsRow {
-  last_24h: string
   active_24h: string
   active_7d: string
 }
@@ -69,7 +68,6 @@ const USERS_SQL = `
 
 const PREDICTIONS_SQL = `
   SELECT
-    COUNT(*) FILTER (WHERE created_at >= $1::bigint)::text AS last_24h,
     COUNT(DISTINCT user_id) FILTER (WHERE created_at >= $1::bigint)::text AS active_24h,
     COUNT(DISTINCT user_id) FILTER (WHERE created_at >= $2::bigint)::text AS active_7d
   FROM predictions
@@ -150,7 +148,6 @@ router.get('/nexus-stats', requireInternalSecret, async (_req, res) => {
       metrics: {
         matches_total: t.matches,
         predictions_total: t.predictions,
-        predictions_24h: p.last_24h,
         points_in_circulation: whole(u.points),
         laps_total: whole(u.laps),
         relics_total: String(relicsTotal),
