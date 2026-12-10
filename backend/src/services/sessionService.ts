@@ -63,7 +63,31 @@ async function fetchUserMeta(userId: string): Promise<{
   }
 }
 
+const MAX_SPAN_SECONDS = 6 * 60 * 60
+
+// Credits the active span of a finished session, fire-and-forget
+function creditActiveSeconds(session: PlayerSession): void {
+  const spanSeconds = Math.min(
+    MAX_SPAN_SECONDS,
+    Math.floor((session.lastInteractionAt - session.sessionStartedAt) / 1000)
+  )
+  if (spanSeconds <= 0) return
+  try {
+    pool
+      .query(
+        `
+        UPDATE users
+        SET active_seconds = active_seconds + $2
+        WHERE user_id = $1
+        `,
+        [session.userId, spanSeconds]
+      )
+      .catch(() => {})
+  } catch {}
+}
+
 function finalizeSession(session: PlayerSession): void {
+  creditActiveSeconds(session)
   const now = Date.now()
   const completed: CompletedSession = {
     userId: session.userId,

@@ -15,6 +15,7 @@ import globaleventsRouter from './routes/globalevents.js'
 import worldbossRouter from './routes/worldboss.js'
 import bonusStageRouter from './routes/bonusStage.js'
 import identityRouter from './routes/identity.js'
+import internalRouter from './routes/internal.js'
 import socialRouter from './routes/social.js'
 import oracleRouter from './routes/oracle.js' 
 
@@ -69,6 +70,7 @@ app.use('/api/bonus', bonusStageRouter)
 app.use('/api/identity', identityRouter)
 app.use('/api/social', socialRouter)
 app.use('/api/oracle', oracleRouter)
+app.use('/api/internal', internalRouter)
 
 // Sentry Error Handler
 Sentry.setupExpressErrorHandler(app)
