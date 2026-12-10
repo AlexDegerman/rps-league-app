@@ -20,7 +20,7 @@ A live-service Rock Paper Scissors prediction arena that I designed, directed an
 | Stack | Next.js, React, TypeScript, Tailwind CSS, Zustand, Node.js and Express, PostgreSQL 17, Server-Sent Events |
 | Scale | 3M+ matches processed, 17,000+ matches per day, 10,000+ retained match records, 1,500+ legacy players migrated |
 | Technical highlights | Transactional prediction resolution, BigInt economy end to end, server-scheduled real-time events over SSE, a priority-queued UI that never overlaps spectacles |
-| Quality | 301 Vitest tests across backend and frontend, CI on every push, health-checked Docker deploys, Sentry and Discord alerting |
+| Quality | 327 Vitest tests across backend and frontend, CI on every push, health-checked Docker deploys, Sentry and Discord alerting |
 | Status | Live in production since the core release, with ongoing fixes, events and features |
 | AI use | Code, tests, text and graphics are LLM written, described in [How this was built](#how-this-was-built) |
 
@@ -206,7 +206,7 @@ Design decisions:
 
 ## Testing, CI/CD and operations
 
-301 Vitest tests across backend services and frontend components (details in [tests.md](./tests.md)):
+327 Vitest tests across backend services and frontend components (details in [tests.md](./tests.md)):
 
 | Area | Covers |
 | --- | --- |
@@ -250,7 +250,7 @@ The loop is iterative: I describe what I want, an LLM generates the code, I audi
 
 AI use, stated plainly:
 
-- **Code:** all of it is LLM generated, including the logo and points orb icon (SVG), the Tailwind and CSS interface and animations, and the 301 tests.
+- **Code:** all of it is LLM generated, including the logo and points orb icon (SVG), the Tailwind and CSS interface and animations, and the 327 tests.
 - **Text:** the Arkalon dialogue and spoken announcement templates were written with LLMs.
 - **Audio:** sound effects and music are free Pixabay assets. The Arkalon voice is not an audio file; it is the browser's built-in Web Speech API.
 - **Tools:** several LLMs were used across the project.
