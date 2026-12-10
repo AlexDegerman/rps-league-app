@@ -52,8 +52,9 @@ const generateMatch = (
 const saveMatch = async (
   match: Match & { expiresAt: number }
 ): Promise<void> => {
+  let inserted = false
   try {
-    await pool.query(
+    const result = await pool.query(
       `INSERT INTO matches (game_id, type, time, expires_at, player_a_name, player_a_played, player_b_name, player_b_played)
         VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
         ON CONFLICT (game_id) DO NOTHING`,
@@ -68,9 +69,26 @@ const saveMatch = async (
         match.playerB.played
       ]
     )
+    inserted = result.rowCount === 1
   } catch (err) {
     logger.error('saveMatch failed', err, { gameId: match.gameId })
     throw err // re-throw - if match isn't saved, betting window is invalid
+  }
+
+  if (!inserted) return
+
+  // Match rows are pruned, so Nexus reads the all-time total from this counter.
+  // A failed increment must not cancel the match.
+  try {
+    await pool.query(
+      `UPDATE nexus_counters
+        SET value = value + 1
+        WHERE key = 'matches_total'`
+    )
+  } catch (err) {
+    logger.error('matches counter update failed', err, {
+      gameId: match.gameId
+    })
   }
 }
 

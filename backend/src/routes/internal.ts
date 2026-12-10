@@ -28,7 +28,6 @@ interface UsersRow {
 }
 
 interface PredictionsRow {
-  total: string
   last_24h: string
   active_24h: string
   active_7d: string
@@ -36,11 +35,11 @@ interface PredictionsRow {
 
 interface TotalsRow {
   matches: string
+  predictions: string
   achievements: string
   bosses_spawned: string
   bosses_defeated: string
 }
-
 interface RarityRow {
   rarity: string
   count: string
@@ -69,16 +68,18 @@ const USERS_SQL = `
 
 const PREDICTIONS_SQL = `
   SELECT
-    COUNT(*)::text AS total,
     COUNT(*) FILTER (WHERE created_at >= $1::bigint)::text AS last_24h,
     COUNT(DISTINCT user_id) FILTER (WHERE created_at >= $1::bigint)::text AS active_24h,
     COUNT(DISTINCT user_id) FILTER (WHERE created_at >= $2::bigint)::text AS active_7d
   FROM predictions
 `
 
+// Matches and predictions are pruned, so all-time totals come from the
+// counter row and the predictions id sequence instead of row counts
 const TOTALS_SQL = `
   SELECT
-    (SELECT COUNT(*) FROM matches)::text AS matches,
+    COALESCE((SELECT value FROM nexus_counters WHERE key = 'matches_total'), 0)::text AS matches,
+    (SELECT last_value FROM predictions_id_seq)::text AS predictions,
     (SELECT COUNT(*) FROM user_achievements)::text AS achievements,
     (SELECT COUNT(*) FROM world_boss_encounters)::text AS bosses_spawned,
     (SELECT COUNT(*) FROM world_boss_encounters WHERE outcome = 'DEFEAT')::text AS bosses_defeated
@@ -147,7 +148,7 @@ router.get('/nexus-stats', requireInternalSecret, async (_req, res) => {
       playtime: readPlaytime(u.active_seconds),
       metrics: {
         matches_total: t.matches,
-        predictions_total: p.total,
+        predictions_total: t.predictions,
         predictions_24h: p.last_24h,
         points_in_circulation: whole(u.points),
         laps_total: whole(u.laps),
