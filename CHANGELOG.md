@@ -2,6 +2,17 @@
 
 All notable changes to the platform will be documented in this file.
 
+## [4.5] - The Friends Update
+
+### Added
+
+* **Shared Arkalon Friend List:** Integrated the shared `@alexdegerman/arkalonfriends` 0.3.3 package, adding the friends drawer with friend list, requests, blocked list, private notes, presence, and friends-only chat. All friend data and rules live on the Arkalon Network hub, and RPS League stores nothing friend-related.
+* **Backend Friends Proxy:** Added an Express `/api/social/:action` route that maps a fixed set of 16 friend actions onto the hub's internal friend and message routes. Identity and app fields are always set server-side, the frontend holds no secrets, and hub authentication failures surface as 502 so they are never mistaken for a signed-out player.
+* **Verified Sessions:** Friend actions resolve the player from the `arkalon_core_id` and `arkalon_session` cookie pair verified against the hub, with a 60-second bounded in-memory cache and rolling cookie renewal on every fresh check.
+* **Presence Reporting:** RPS League reports presence under the `rps` app slug, so friends see which app a player is in and RPS League appears in mutual app badges.
+* **More Menu Entry:** Friends opens from the first row of the More menu, with a combined pending request and unread message badge on the More button.
+* **Light Token Bridge:** Mapped the package theme tokens onto the light game palette in `globals.css`.
+
 ## [4.4] - The Automatic Relic Loadouts Update
 
 ### Added

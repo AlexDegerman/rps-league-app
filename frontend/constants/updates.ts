@@ -1,5 +1,17 @@
 export const UPDATES = [
   {
+    version: '4.5',
+    label: 'The Friends Update',
+    notes: [
+      'Friends List: Open your friend list from the More menu to see which friends are online and which Arkalon app they are playing right now.',
+      'Add Friends: Find players by Short ID or nickname and send a friend request. Incoming requests wait in your list until you accept or decline them.',
+      'Private Chat: Message your friends directly. A badge on the More button shows new friend requests and unread messages.',
+      'Private Notes: Write a personal note on any friend to remember who they are. Only you can see it.',
+      'Block and Report: Block players you do not want to hear from and report anyone who breaks the rules.',
+      'One Friend List Everywhere: Your friends are shared across Arkalon Network and every other Arkalon app, so a friend added here is a friend everywhere.'
+    ]
+  },
+  {
     version: '4.4',
     label: 'The Automatic Relic Loadouts Update',
     notes: [
