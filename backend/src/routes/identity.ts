@@ -1,4 +1,5 @@
 import { Router, type Request, type Response } from 'express'
+import { resolveSessionCoreId } from '../services/arkalonSession.js'
 
 const router = Router()
 const INTERNAL_NETWORK_URL =
@@ -70,8 +71,12 @@ router.post('/provision', async (req: Request, res: Response) => {
 })
 
 router.post('/reroll', async (req: Request, res: Response) => {
-  const coreId =
-    getCookie(req, 'arkalon_core_id') || req.cookies?.arkalon_core_id
+  let coreId: string | null
+  try {
+    coreId = await resolveSessionCoreId(req, res)
+  } catch {
+    return res.status(502).json({ success: false, error: 'Reroll failed' })
+  }
   if (!coreId)
     return res.status(401).json({ success: false, error: 'No session' })
 
