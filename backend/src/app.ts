@@ -15,6 +15,7 @@ import globaleventsRouter from './routes/globalevents.js'
 import worldbossRouter from './routes/worldboss.js'
 import bonusStageRouter from './routes/bonusStage.js'
 import identityRouter from './routes/identity.js'
+import socialRouter from './routes/social.js'
 import oracleRouter from './routes/oracle.js' 
 
 const app = express()
@@ -66,6 +67,7 @@ app.use('/api/globalevents', globaleventsRouter)
 app.use('/api/worldboss', worldbossRouter)
 app.use('/api/bonus', bonusStageRouter)
 app.use('/api/identity', identityRouter)
+app.use('/api/social', socialRouter)
 app.use('/api/oracle', oracleRouter)
 
 // Sentry Error Handler
