@@ -10,6 +10,9 @@ services:
     restart: unless-stopped
     networks:
       - proxy-net
+    environment:
+      - INTERNAL_SERVICE_SECRET=${INTERNAL_SERVICE_SECRET}
+      - SESSION_SECRET=${SESSION_SECRET}
 
   backend:
     build:
