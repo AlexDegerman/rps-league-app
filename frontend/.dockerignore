@@ -9,3 +9,4 @@ coverage
 *.gif
 *.mp4
 *.md
+.npmrc

@@ -3,6 +3,8 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
+      secrets:
+        - npmrc
     image: rps-league-frontend:${DEPLOY_SHA:-latest}
     container_name: rps-league-frontend
     restart: unless-stopped
@@ -34,3 +36,7 @@ networks:
     external: true
   db-net:
     external: true
+
+secrets:
+  npmrc:
+    file: /opt/arkalon/secrets/npmrc
