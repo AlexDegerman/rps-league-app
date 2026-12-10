@@ -81,6 +81,8 @@ interface UIState {
   // Modals & UI Flags
   showWelcomeModal: boolean
   setShowWelcomeModal: (v: boolean) => void
+  friendsDrawerOpen: boolean
+  setFriendsDrawerOpen: (v: boolean) => void
   showUpdateModal: boolean
   setShowUpdateModal: (v: boolean) => void
   showJumpButton: boolean
@@ -119,6 +121,7 @@ export const useUIStore = create<UIState>((set) => ({
   inputString: '100000',
   showWelcomeModal: false,
   showUpdateModal: false,
+  friendsDrawerOpen: false,
   showBonusModal: false,
   showGlobalActivationOverlay: false,
   worldBossUIActive: false,
@@ -174,6 +177,7 @@ export const useUIStore = create<UIState>((set) => ({
   setPersistentError: (msg) => set({ persistentError: msg }),
 
   setShowWelcomeModal: (v) => set({ showWelcomeModal: v }),
+  setFriendsDrawerOpen: (v) => set({ friendsDrawerOpen: v }),
   setShowUpdateModal: (v) => set({ showUpdateModal: v }),
   setShowBonusModal: (v) => set({ showBonusModal: v }),
   setShowGlobalActivationOverlay: (v) =>

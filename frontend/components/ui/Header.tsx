@@ -4,7 +4,9 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
-import { Menu, X, Trophy, Megaphone, Search } from 'lucide-react'
+import { Menu, X, Trophy, Megaphone, Search, Users } from 'lucide-react'
+import { useFriendsSummary } from '@alexdegerman/arkalonfriends'
+import { friendActions } from '@/lib/friends'
 import { useUserStore } from '@/app/stores/userStore'
 import { useGameStore } from '@/app/stores/gameStore'
 import { useUIStore } from '@/app/stores/uiStore'
@@ -18,6 +20,9 @@ const Header = () => {
   const shortId = useUserStore((s) => s.shortId)
   const brandTheme = useUIStore((s) => s.brandTheme)
   const randomizeBrandTheme = useUIStore((s) => s.randomizeBrandTheme)
+  const setFriendsDrawerOpen = useUIStore((s) => s.setFriendsDrawerOpen)
+  const { total: friendsTotal } = useFriendsSummary(friendActions.getSummary)
+  const friendsBadge = friendsTotal > 9 ? '9+' : String(friendsTotal)
 
   const visualMode = useGameStore((s) => s.visualMode)
   const festivalModeKey = useGameStore((s) => s.festivalModeKey)
@@ -118,12 +123,21 @@ const Header = () => {
             </Link>
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className={`flex items-center justify-center p-2 rounded-lg border transition-all shrink-0 ${isOpen ? 'bg-gray-800 text-white border-gray-800 shadow-inner' : modeKey ? 'bg-white/50 border-current backdrop-blur-sm ' + burgerColorClass : 'bg-gray-50 border-gray-200 active:bg-gray-200'} min-[480px]:px-3 min-[480px]:gap-2`}
+              className={`relative flex items-center justify-center p-2 rounded-lg border transition-all shrink-0 ${isOpen ? 'bg-gray-800 text-white border-gray-800 shadow-inner' : modeKey ? 'bg-white/50 border-current backdrop-blur-sm ' + burgerColorClass : 'bg-gray-50 border-gray-200 active:bg-gray-200'} min-[480px]:px-3 min-[480px]:gap-2`}
             >
               <span className="hidden min-[480px]:block text-[10px] font-black uppercase tracking-widest">
                 More
               </span>
               {isOpen ? <X size={18} /> : <Menu size={18} />}
+              {friendsTotal > 0 && (
+                <span
+                  role="img"
+                  aria-label={`${friendsTotal} friend notifications`}
+                  className="absolute -top-1.5 -right-1.5 min-w-4 h-4 px-1 rounded-full flex items-center justify-center text-[9px] font-black leading-none bg-red-600 text-white"
+                >
+                  {friendsBadge}
+                </span>
+              )}
             </button>
           </div>
         </div>
@@ -133,6 +147,23 @@ const Header = () => {
             className={`mt-3 pt-3 pb-2 px-2 flex flex-row flex-wrap items-center justify-center gap-2 min-[540px]:grid min-[540px]:grid-cols-2 border-t border-gray-100 animate-in fade-in slide-in-from-top-1 relative overflow-hidden rounded-b-xl ${modeKey ? `event-bg-${modeKey}` : ''}`}
           >
             <div className="absolute inset-0 bg-white -z-20" />
+            <button
+              type="button"
+              onClick={() => {
+                setIsOpen(false)
+                setFriendsDrawerOpen(true)
+              }}
+              aria-haspopup="dialog"
+              className="px-4 py-2.5 rounded-lg font-bold text-[10px] uppercase tracking-wider transition-all duration-200 border text-center justify-center flex items-center min-w-full min-[540px]:min-w-0 min-[540px]:col-span-2 active:scale-[0.97] hover:scale-[1.01] bg-indigo-50/50 text-indigo-600 border-indigo-100/50 hover:bg-indigo-50 hover:border-indigo-200 hover:text-indigo-700"
+            >
+              <Users size={13} className="mr-1.5 shrink-0" />
+              Friends
+              {friendsTotal > 0 && (
+                <span className="ml-1.5 min-w-4 h-4 px-1 rounded-full inline-flex items-center justify-center text-[9px] font-black leading-none bg-red-600 text-white">
+                  {friendsBadge}
+                </span>
+              )}
+            </button>
             <Link
               href="/tiers"
               onClick={() => setIsOpen(false)}

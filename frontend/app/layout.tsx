@@ -3,6 +3,7 @@ import './globals.css'
 import Header from '../components/ui/Header'
 import LiveActivityFeed from '@/components/tickers/LiveActivityFeed'
 import { ArkalonNetworkWidget } from '@/components/ui/ArkalonNetworkWidget'
+import FriendsBridge from '@/components/friends/FriendsBridge'
 
 export const viewport: Viewport = {
   themeColor: '#f3f4f6',
@@ -61,6 +62,7 @@ export default function RootLayout({
       </head>
       <body className="bg-gray-100 min-h-screen">
         <Header />
+        <FriendsBridge />
         <main className="w-full pb-24 pt-2">{children}</main>
         <LiveActivityFeed />
         <ArkalonNetworkWidget theme="dark" />

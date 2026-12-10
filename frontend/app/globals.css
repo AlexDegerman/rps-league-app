@@ -1,7 +1,26 @@
 @import 'tailwindcss';
 
+@source '../node_modules/@alexdegerman/arkalonfriends/dist';
+
+/* Friends package tokens, matched to the light game theme */
+@theme {
+  --color-surface-panel: #ffffff;
+  --color-surface-card: #f9fafb;
+  --color-bg-elevated: #f3f4f6;
+  --color-border-default: #d1d5db;
+  --color-border-subtle: #e5e7eb;
+  --color-text-primary: #111827;
+  --color-text-muted: #6b7280;
+  --color-text-inverted: #ffffff;
+  --color-status-fail: #dc2626;
+  --color-status-success: #16a34a;
+}
+
 :root {
   background-color: #f3f4f6;
+  --accent: #4f46e5;
+  --text-on-accent: #ffffff;
+  --status-away: #d97706;
 }
 
 /* ═══════════════════════════════════════════════════════════════════
