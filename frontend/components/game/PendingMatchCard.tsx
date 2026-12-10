@@ -78,6 +78,7 @@ function PendingMatchCardComponent({
       // Don't fire if a modal/dialog is open
       if (document.querySelector('[role="dialog"], [role="alertdialog"]'))
         return
+      if (useUIStore.getState().friendsDrawerOpen) return
 
       switch (e.key) {
         case 'a':
