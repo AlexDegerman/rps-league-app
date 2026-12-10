@@ -10,6 +10,9 @@ The backend services are tested using Vitest to verify database behavior, BigInt
 
 - **Prediction Service**: Validates bet placement, prediction resolution, point gain/loss calculations, 100k point floor enforcement, relic mechanics, festival interactions, pagination, user statistics, global betting summaries, database edge cases, and transactional resolution behavior using mocked services and SQL routing. Tests verify that `prediction_result` is emitted only after COMMIT, failed transactions roll back correctly, one user's failure does not affect other bettors, each bettor receives an independent transaction, clients are released on failure, and Arkalon charges occur within the transaction.
 - **Arkalon Features**: Verifies Daily Prophecy generation and reset endpoint security.
+- **Arkalon Session Service**: Validates cookie parsing and rejection (missing cookies, non-UUID `coreId`, oversized session token), hub `/api/identity/verify` requests with `x-internal-secret`, lowercased `coreId` resolution, `{ valid: false }` handling, hub error and network rejection propagation, 60-second in-memory caching and expiry, and cookie rolling on fresh valid checks.
+- **Social Proxy Route**: Verifies unknown action 404 handling, signed-out 401 and hub-unreachable 502 responses, server-side `coreId` and app-field (`app`, `enrich`, `source`) enforcement over client payloads, hub JSON/status passthrough, hub 401-to-502 mapping, and rejected fetch handling.
+- **Identity Route (Reroll)**: Verifies session verification enforcement on `POST /reroll` so forged cookies return 401 without calling the hub and verification failures return 502.
 - **Flash Event Service**: Tests event triggering, first-flash behavior, relic modifiers, bet consumption, event lifecycle, and expiry handling.
 - **Leaderboard Service**: Tests SQL aggregations including player ranking, alphabetical tiebreaking, and time-windowed results.
 - **Match Service**: Validates deterministic winner logic, pagination, and player stat aggregation.
@@ -29,6 +32,9 @@ Frontend verification uses Vitest and React Testing Library to ensure correct re
 
 - **PendingMatchCard**: Confirms player rendering, bet button states, and countdown accuracy.
 - **DashboardCard**: Tests betting interactions (MAX, floor clamping, AUTO toggle), user and UI store synchronization, animated balance updates, tooltips, notifications, sound controls, visual mode styling, and browser compatibility states.
+- **Header**: Verifies friend notification badge rendering (`0`, `3`, `9+` cap) on the More button and opening the friends drawer from the More menu.
+- **FriendsBridge**: Verifies presence heartbeat and summary polling hook calls, `app="rps"` prop forwarding to `FriendsDrawer`, and open/close synchronization with `useUIStore`.
+- **Friends Client (`friendActions`)**: Verifies all 16 action functions and request contracts (`credentials: 'include'`, no client-sent player `coreId`), 401 empty-result and signed-out fallbacks, 502 and network failure handling across getters, mutations, and fire-and-forget actions, hub error passthrough and fallback messages, and `sendMessage` response handling.
 - **Leaderboard Page**: Verifies default tab state, URL-based tab switching, and empty state handling.
 - **Format Utilities**: Validates BigInt shorthand parsing, tiered formatting with decimal rules and caps, and match result calculation from player perspective.
 - **Idle Bet Hook**: Tests early-return guard conditions (including document visibility, eligibility, processing state, and user validation), match expiration boundary behavior, idle-side selection, and prediction state transitions during asynchronous API interactions.
