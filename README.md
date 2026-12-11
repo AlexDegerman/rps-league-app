@@ -18,7 +18,7 @@ A live-service Rock Paper Scissors prediction arena that I designed, directed an
 | --- | --- |
 | Role | Solo creator: design, direction, playtesting, deployment and live operations. The code is LLM generated. |
 | Stack | Next.js, React, TypeScript, Tailwind CSS, Zustand, Node.js and Express, PostgreSQL 17, Server-Sent Events |
-| Scale | 3M+ matches processed, 17,000+ matches per day, 10,000+ retained match records, 1,500+ legacy players migrated |
+| Scale | 4M+ matches processed, 17,000+ matches per day, 10,000+ retained match records, 1,500+ legacy players migrated |
 | Technical highlights | Transactional prediction resolution, BigInt economy end to end, server-scheduled real-time events over SSE, a priority-queued UI that never overlaps spectacles |
 | Quality | 327 Vitest tests across backend and frontend, CI on every push, health-checked Docker deploys, Discord alerting |
 | Status | Live in production since the core release, with ongoing fixes, events and features |
@@ -206,7 +206,7 @@ Design decisions:
 
 ## Testing, CI/CD and operations
 
-327 Vitest tests across backend services and frontend components (details in [tests.md](./tests.md)):
+327 Vitest tests across backend services and frontend components (details in [TESTS.md](./TESTS.md)):
 
 | Area | Covers |
 | --- | --- |
@@ -221,13 +221,13 @@ Design decisions:
 - **Deploy** (`deploy.yml`): after CI passes, syncs source to a Hetzner VPS through GitHub Actions, rebuilds the Docker images, recreates the containers and verifies a backend health probe.
 - **Scheduled maintenance:** `reset-peak-points.yml` resets daily and weekly leaderboard peaks, `reset-oracle-prophecy.yml` generates the daily prophecy (and can be run manually), and `database-cleanup.yml` removes expired predictions and transient match data.
 - **Observability:** structured logging of SSE client lifecycle and match errors, and Discord webhook alerts to a private admin channel.
-- **Privacy by design:** IP addresses are anonymized at the application boundary, geolocation is resolved offline in memory (`geoip-lite`) to city and country only, audit logs show masked subnets, and no credentials or personal data are logged or stored.
+- **Privacy by design:** IP addresses are anonymized at the application boundary, geolocation is resolved offline in memory (`geoip-lite`) to city and country only, audit logs show masked subnets, and no emails, passwords or real names are collected. Retention is enforced by nightly cleanup jobs, as described in the [Privacy Policy](https://network.rpsleague.fi/privacy).
 
 ---
 
 ## The Arkalon ecosystem
 
-RPS League is one of four apps in production in the Arkalon ecosystem. The ecosystem is a hub-and-satellite design: one identity hub and portal, plus independent apps that each run in their own container with their own isolated database.
+RPS League is one of five apps in production in the Arkalon ecosystem. The ecosystem is a hub-and-satellite design: one identity hub and portal, plus independent apps that each run in their own container with their own isolated database.
 
 | App | Link | What it is |
 | --- | --- | --- |
@@ -235,6 +235,7 @@ RPS League is one of four apps in production in the Arkalon ecosystem. The ecosy
 | RPS League | [rpsleague.fi](https://rpsleague.fi/) | This game |
 | Arkalon Daily | [daily.rpsleague.fi](https://daily.rpsleague.fi) | Five daily cognitive puzzles with streaks and leaderboards |
 | Arkalon Laboratories | [labs.rpsleague.fi](https://labs.rpsleague.fi) | Browser idle game with nested prestige and exact numbers to 10^1000 |
+| Arkalon Nexus | [nexus.rpsleague.fi](https://nexus.rpsleague.fi) | Anonymous live stats for the whole ecosystem, with no leaderboards |
 
 - **Shared identity:** the Network issues each player a permanent UUID, a generated nickname and a recovery code, and shares the session across apps through first-party cookies on the root domain. A network beacon in each app links players to Arkalon AI, the feedback portal, release updates and the other apps.
 - **Shared hosting:** all apps run on one VPS behind Caddy with automatic HTTPS. Each app has its own PostgreSQL database on a private Docker network and its own GitHub Actions deployment, and everything is covered by daily offsite backups.
@@ -290,11 +291,11 @@ The core experience is complete: predictions, Ascension, relics, boss raids, glo
 ## Compatibility, privacy and license
 
 - **Supported:** modern desktop and mobile browsers (iOS 14+, Android 9+, Chrome, Firefox, Safari). Browsers without native BigInt, such as Internet Explorer and early iPhone models (iPhone 6 and 7), are not supported.
-- **Privacy:** coarse city and country only, from offline geolocation. IP addresses are anonymized before processing, and no credentials or personal information are logged or stored.
-- **Disclaimer:** all points, multipliers and rewards are virtual and cosmetic, with no monetary value. There is no real-money gambling, cash payout or withdrawable reward.
+- **Privacy:** coarse city and country only, from offline geolocation. IP addresses are anonymized before processing and never stored, and no emails, passwords or real names are collected. Full details are in the [Privacy Policy](https://network.rpsleague.fi/privacy).
+- **Disclaimer:** all points, multipliers and rewards are virtual and cosmetic, with no monetary value. There is no real-money gambling, cash payout or withdrawable reward. See the [Terms of Use](https://network.rpsleague.fi/terms).
 
 Copyright (c) 2026 Alex Degerman. All Rights Reserved.
 
 RPS League and all associated source code, assets, systems and files are proprietary. Unauthorized copying, modification, distribution, public hosting, sublicensing, or use of this software, in whole or in part, is strictly prohibited without prior written permission from the copyright holder.
 
-One of four apps in production in the [Arkalon ecosystem](https://network.rpsleague.fi): Arkalon Network, RPS League, Arkalon Daily and Arkalon Laboratories.
+One of five apps in production in the [Arkalon ecosystem](https://network.rpsleague.fi): Arkalon Network, RPS League, Arkalon Daily, Arkalon Laboratories and Arkalon Nexus.
