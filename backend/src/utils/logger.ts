@@ -22,7 +22,7 @@ export const logger = {
     console.log(`[INFO] ${message}`, ...(extra !== undefined ? [extra] : []))
   },
 
-  // For BigInt-heavy contexts - stringify before sending
+  // For BigInt-heavy contexts - stringify for readable logs
   errorWithPoints: (
     message: string,
     error?: unknown,
