@@ -1,5 +1,4 @@
 import { create } from 'zustand'
-import * as Sentry from '@sentry/nextjs'
 import { getOrCreatePlayer, rerollPlayerName } from '@/lib/identity'
 import {
   fetchUserPoints,
@@ -159,9 +158,6 @@ export const useUserStore = create<UserState>((set, get) => ({
 
       await get().refreshBadges()
 
-      Sentry.setUser({ id: data.coreId, username: data.displayName })
-      Sentry.setTag('shortId', data.shortId)
-
       const urlParams = new URLSearchParams(window.location.search)
       let utmSource =
         urlParams.get('utm_source')?.toLowerCase().trim() ?? undefined
@@ -234,7 +230,6 @@ export const useUserStore = create<UserState>((set, get) => ({
         set({ autoEquipBadges: userData.autoEquipBadges })
       if (data.displayName) {
         set({ displayNickname: data.displayName })
-        Sentry.setContext('user', { username: data.displayName })
       }
 
       const savedStreak = userData.currentWinStreak ?? 0
@@ -298,7 +293,6 @@ export const useUserStore = create<UserState>((set, get) => ({
       const data = await rerollPlayerName()
       if (data.success && data.nickname) {
         set({ displayNickname: data.nickname })
-        Sentry.setContext('user', { username: data.nickname })
         return data.nickname
       }
       return null
