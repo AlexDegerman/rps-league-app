@@ -1,7 +1,5 @@
-import './utils/instrument.js'
 import 'dotenv/config'
 import express from 'express'
-import * as Sentry from '@sentry/node'
 import matchesRouter from './routes/matches.js'
 import leaderboardRouter from './routes/leaderboard.js'
 import liveRouter from './routes/live.js'
@@ -71,9 +69,6 @@ app.use('/api/identity', identityRouter)
 app.use('/api/social', socialRouter)
 app.use('/api/oracle', oracleRouter)
 app.use('/api/internal', internalRouter)
-
-// Sentry Error Handler
-Sentry.setupExpressErrorHandler(app)
 
 const PORT = process.env.PORT || 5000
 app.listen(PORT, async () => {
