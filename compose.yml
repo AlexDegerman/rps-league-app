@@ -8,11 +8,14 @@ services:
     image: rps-league-frontend:${DEPLOY_SHA:-latest}
     container_name: rps-league-frontend
     restart: unless-stopped
+    environment:
+      SENTINEL_URL: ${SENTINEL_URL}
+      INTERNAL_SERVICE_SECRET: ${INTERNAL_SERVICE_SECRET}
+      SESSION_SECRET: ${SESSION_SECRET}
+      APP_SLUG: rps
+      DEPLOY_SHA: ${DEPLOY_SHA:-}
     networks:
       - proxy-net
-    environment:
-      - INTERNAL_SERVICE_SECRET=${INTERNAL_SERVICE_SECRET}
-      - SESSION_SECRET=${SESSION_SECRET}
 
   backend:
     build:
@@ -23,6 +26,11 @@ services:
     restart: unless-stopped
     env_file:
       - .env
+    environment:
+      SENTINEL_URL: ${SENTINEL_URL}
+      INTERNAL_SERVICE_SECRET: ${INTERNAL_SERVICE_SECRET}
+      APP_SLUG: rps
+      DEPLOY_SHA: ${DEPLOY_SHA:-}
     networks:
       - proxy-net
       - db-net
