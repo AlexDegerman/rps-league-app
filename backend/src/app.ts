@@ -1,5 +1,7 @@
 import 'dotenv/config'
 import express from 'express'
+import type { NextFunction, Request, Response } from 'express'
+import { captureServer } from './utils/sentinel.js'
 import matchesRouter from './routes/matches.js'
 import leaderboardRouter from './routes/leaderboard.js'
 import liveRouter from './routes/live.js'
@@ -69,6 +71,29 @@ app.use('/api/identity', identityRouter)
 app.use('/api/social', socialRouter)
 app.use('/api/oracle', oracleRouter)
 app.use('/api/internal', internalRouter)
+
+// Error handler, registered after every route
+app.use((err: unknown, req: Request, res: Response, next: NextFunction) => {
+  captureServer(err, { component: `${req.method} ${req.path}` })
+  if (res.headersSent) {
+    next(err)
+    return
+  }
+  res.status(500).json({ error: 'Internal server error' })
+})
+
+process.on('unhandledRejection', (reason) => {
+  console.error('[unhandledRejection]', reason)
+  captureServer(reason, { component: 'unhandledRejection' })
+})
+
+process.on('uncaughtException', (err) => {
+  console.error('[uncaughtException]', err)
+  captureServer(err, { component: 'uncaughtException', level: 'fatal' })
+  setTimeout(() => process.exit(1), 1500)
+})
+
+
 
 const PORT = process.env.PORT || 5000
 app.listen(PORT, async () => {

@@ -1,3 +1,5 @@
+import { captureServer } from "./sentinel.js"
+
 type Extra = Record<string, unknown>
 
 export const logger = {
@@ -7,6 +9,9 @@ export const logger = {
       ...(error !== undefined ? [error] : []),
       ...(extra !== undefined ? [extra] : [])
     )
+    captureServer(error instanceof Error ? error : new Error(message), {
+      component: message
+    })
   },
 
   warn: (message: string, extra?: Extra) => {
