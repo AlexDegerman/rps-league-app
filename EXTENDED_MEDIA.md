@@ -94,20 +94,6 @@ A sorted accordion documenting all versions from launch to present. Returning pl
 
 ---
 
-## 🔮 Reliability & Feedback Portal
-
-Sentry integrated across the full stack for runtime and SSE monitoring. The in-app feedback portal automatically bundles game state, environment metadata, and screenshot support. Manual reports are trace-linked directly to Sentry event IDs for instant lookup.
-
-<table>
-  <tr>
-    <td><img src="./assets/feedback1.png" /></td>
-    <td><img src="./assets/feedback2.png" /></td>
-    <td><img src="./assets/feedback3.png" /></td>
-  </tr>
-</table>
-
----
-
 ## ⚔️ Animated RPS Matches
 
 Match results are presented through a cinematic reveal sequence that builds anticipation before the outcome is shown. As the countdown reaches zero, both players' moves rapidly cycle before colliding in the center. Once the server confirms the result, the final moves are revealed with impact, winner, and loser animations for a more engaging finish.

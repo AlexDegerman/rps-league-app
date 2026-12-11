@@ -20,7 +20,7 @@ A live-service Rock Paper Scissors prediction arena that I designed, directed an
 | Stack | Next.js, React, TypeScript, Tailwind CSS, Zustand, Node.js and Express, PostgreSQL 17, Server-Sent Events |
 | Scale | 3M+ matches processed, 17,000+ matches per day, 10,000+ retained match records, 1,500+ legacy players migrated |
 | Technical highlights | Transactional prediction resolution, BigInt economy end to end, server-scheduled real-time events over SSE, a priority-queued UI that never overlaps spectacles |
-| Quality | 327 Vitest tests across backend and frontend, CI on every push, health-checked Docker deploys, Sentry and Discord alerting |
+| Quality | 327 Vitest tests across backend and frontend, CI on every push, health-checked Docker deploys, Discord alerting |
 | Status | Live in production since the core release, with ongoing fixes, events and features |
 | AI use | Code, tests, text and graphics are LLM written, described in [How this was built](#how-this-was-built) |
 
@@ -172,7 +172,7 @@ Also solved:
 | Real-time | Server-Sent Events via `/api/live` |
 | Match system | Custom generator with persistent 5-second match scheduling |
 | Prediction engine | Transactional services with concurrency-safe resolution |
-| Observability | Sentry (frontend and backend), structured SSE logging, Discord webhook alerts |
+| Observability | Structured SSE logging, Discord webhook alerts |
 | Analytics | UTM attribution tracking, aggregated live statistics, admin dashboards |
 | Testing | Vitest, React Testing Library |
 
@@ -220,7 +220,7 @@ Design decisions:
 - **CI** (`ci.yml`): backend tests and a frontend production build on pull requests and pushes to `main` and `develop`.
 - **Deploy** (`deploy.yml`): after CI passes, syncs source to a Hetzner VPS through GitHub Actions, rebuilds the Docker images, recreates the containers and verifies a backend health probe.
 - **Scheduled maintenance:** `reset-peak-points.yml` resets daily and weekly leaderboard peaks, `reset-oracle-prophecy.yml` generates the daily prophecy (and can be run manually), and `database-cleanup.yml` removes expired predictions and transient match data.
-- **Observability:** Sentry across the stack, structured logging of SSE client lifecycle and match errors, and Discord webhook alerts to a private admin channel.
+- **Observability:** structured logging of SSE client lifecycle and match errors, and Discord webhook alerts to a private admin channel.
 - **Privacy by design:** IP addresses are anonymized at the application boundary, geolocation is resolved offline in memory (`geoip-lite`) to city and country only, audit logs show masked subnets, and no credentials or personal data are logged or stored.
 
 ---
