@@ -76,10 +76,20 @@ jobs:
             echo "Restarting containers with new images..."
             DEPLOY_SHA="${DEPLOY_SHA}" docker compose up -d --force-recreate
 
-            echo "Waiting 10s for backend healthcheck..."
-            sleep 10
-
-            docker exec rps-league-backend node -e "fetch('http://localhost:5000/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"
+            echo "Waiting for backend healthcheck..."
+            healthy=false
+            for i in $(seq 1 15); do
+              if docker exec rps-league-backend node -e "fetch('http://localhost:5000/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))" 2>/dev/null; then
+                healthy=true
+                break
+              fi
+              sleep 2
+            done
+            if [ "$healthy" != "true" ]; then
+              echo "Backend healthcheck failed!"
+              docker logs rps-league-backend --tail 50
+              exit 1
+            fi
 
             echo "Cleaning up dangling images from previous deploy..."
             docker image prune -f
