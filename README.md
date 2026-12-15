@@ -5,11 +5,11 @@ A live-service Rock Paper Scissors prediction arena that I designed, directed an
 **Play:** [https://rpsleague.fi/](https://rpsleague.fi/?utm_source=github) (free, no ads, no email or password)
 
 <p align="center">
-  <img src="./assets/rpsleaguehalfanniv.gif" width="280" alt="RPS League showcase" />
+  <img src="./assets/rps-short.gif" width="280" alt="RPS League showcase" />
   <br />
-  <em>A rapid tour of core gameplay, major systems, events, progression and high-tier visuals.</em>
+  <em>Gameplay Preview</em>
   <br />
-  <a href="https://www.youtube.com/shorts/-jMBO1FlPaE">Watch the full quality video</a>
+  <a href="https://network.rpsleague.fi/rps-long.mp4">Watch the longer full quality video with sounds</a>
 </p>
 
 ## At a glance

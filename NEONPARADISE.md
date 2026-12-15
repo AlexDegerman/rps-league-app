@@ -149,7 +149,7 @@ A multiplier ladder where players secure a guaranteed 2x payout or continue clim
 
 | Tier | Scale | Tag | Preview | Description |
 |------|-------|-----|---------|-------------|
-| Sexquadragintillion | 10¹⁴¹ | risk split / sxqg | <img src="./assets/glow18.gif"/> | High-contrast characters sliced diagonally at 45° into neon mint-green and blazing coral-red segments, representing safe accumulation and risk. A thin vertical energy bar pulses behind the text while a dual-colored neon bloom expands around the split boundary. |
+| Sexquadragintillion | 10¹⁴¹ | risk split / sxqg | <img src="./assets/glow26.gif"/> | High-contrast characters sliced diagonally at 45° into neon mint-green and blazing coral-red segments, representing safe accumulation and risk. A thin vertical energy bar pulses behind the text while a dual-colored neon bloom expands around the split boundary. |
 
 ---
 
