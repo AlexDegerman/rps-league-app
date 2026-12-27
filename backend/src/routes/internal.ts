@@ -45,11 +45,20 @@ interface RarityRow {
   count: string
 }
 
+// Accounts are created on page load, so only finished predictions make a player
+const PLAYED_SQL = '(COALESCE(wins, 0) + COALESCE(losses, 0)) > 0'
+
 const USERS_SQL = `
   SELECT
-    COUNT(*)::text AS total,
-    COUNT(*) FILTER (WHERE joined_date >= $1::bigint)::text AS new_24h,
-    COUNT(*) FILTER (WHERE joined_date >= $2::bigint)::text AS new_7d,
+    COUNT(*) FILTER (WHERE ${PLAYED_SQL})::text AS total,
+    COUNT(*) FILTER (
+      WHERE joined_date >= $1::bigint
+        AND ${PLAYED_SQL}
+    )::text AS new_24h,
+    COUNT(*) FILTER (
+      WHERE joined_date >= $2::bigint
+        AND ${PLAYED_SQL}
+    )::text AS new_7d,
     COALESCE(SUM(active_seconds), 0)::text AS active_seconds,
     COALESCE(SUM(points), 0)::text AS points,
     COALESCE(SUM(laps), 0)::text AS laps,
@@ -58,7 +67,10 @@ const USERS_SQL = `
     COALESCE(SUM(festivals_triggered), 0)::text AS festivals,
     COALESCE(SUM(bonus_stages_played), 0)::text AS bonus_stages,
     COALESCE(SUM(global_event_participations), 0)::text AS global_events,
-    COUNT(*) FILTER (WHERE COALESCE(laps, 0) = 0)::text AS laps_0,
+    COUNT(*) FILTER (
+      WHERE COALESCE(laps, 0) = 0
+        AND ${PLAYED_SQL}
+    )::text AS laps_0,
     COUNT(*) FILTER (WHERE COALESCE(laps, 0) = 1)::text AS laps_1,
     COUNT(*) FILTER (WHERE COALESCE(laps, 0) BETWEEN 2 AND 4)::text AS laps_2_4,
     COUNT(*) FILTER (WHERE COALESCE(laps, 0) BETWEEN 5 AND 9)::text AS laps_5_9,
